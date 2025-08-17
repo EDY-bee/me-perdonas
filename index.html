@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me perdonas?</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #fce3e3, #ffd1dc);
+            text-align: center;
+            color: #4b0082;
+            overflow: hidden;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            animation: fade-in 1s ease-out;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .image-container {
+            width: 100%;
+            height: 250px;
+            background-color: #f0f0f0;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-top: 0;
+            color: #6a0dad;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+        }
+
+        #yes-btn {
+            background-color: #4caf50;
+            color: white;
+            z-index: 2;
+        }
+
+        #no-btn {
+            background-color: #f44336;
+            color: white;
+            transition: all 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="image-container">
+        <img id="main-image" src="https://i.ibb.co/3p1K0n5/gato1.gif" alt="Un gato gracioso">
+    </div>
+
+    <h1 id="main-title">¿Me perdonas? 🥺</h1>
+    <p id="main-text">Prometo no hacerlo de nuevo ❤</p>
+
+    <div class="button-group">
+        <button id="yes-btn" class="button">Sí</button>
+        <button id="no-btn" class="button">No</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById('no-btn');
+    const yesBtn = document.getElementById('yes-btn');
+    const mainTitle = document.getElementById('main-title');
+    const mainText = document.getElementById('main-text');
+    const mainImage = document.getElementById('main-image');
+    const buttonGroup = document.querySelector('.button-group');
+
+    const responses = [
+        {
+            title: 'Piénsalo un poquito más, por favor 🙏',
+            text: '¿De verdad te negarías a esta carita? 👀',
+            img: 'https://i.ibb.co/L50HjH2/gato2.gif'
+        },
+        {
+            title: 'Por favor, no volverá a pasar 💔',
+            text: 'Di que sí, vamos 😭',
+            img: 'https://i.ibb.co/4g1zCjL/gato3.gif'
+        },
+        {
+            title: 'No hay opción, tú me obligaste a hacerlo 🤣',
+            text: 'No vale la pena resistirse...',
+            img: 'https://i.ibb.co/c8D30r3/gato4.gif'
+        }
+    ];
+
+    let noClickCount = 0;
+
+    noBtn.addEventListener('click', () => {
+        if (noClickCount < responses.length) { 
+            const response = responses[noClickCount];
+            mainTitle.textContent = response.title;
+            mainText.textContent = response.text;
+            mainImage.src = response.img;
+            noClickCount++;
+
+            // Mueve el botón "No" si es el tercer clic o más
+            if (noClickCount >= responses.length) {
+                noBtn.style.position = 'absolute';
+                const containerWidth = buttonGroup.clientWidth;
+                const containerHeight = buttonGroup.clientHeight;
+                const btnWidth = noBtn.offsetWidth;
+                const btnHeight = noBtn.offsetHeight;
+                
+                const newX = Math.random() * (containerWidth - btnWidth);
+                const newY = Math.random() * (containerHeight - btnHeight);
+                
+                noBtn.style.left = ${newX}px;
+                noBtn.style.top = ${newY}px;
+            }
+
+        } else {
+            // A partir del 4to clic, solo se mueve y no hace nada más
+            const containerWidth = buttonGroup.clientWidth;
+            const containerHeight = buttonGroup.clientHeight;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            const newX = Math.random() * (containerWidth - btnWidth);
+            const newY = Math.random() * (containerHeight - btnHeight);
+            
+            noBtn.style.left = ${newX}px;
+            noBtn.style.top = ${newY}px;
+        }
+    });
+
+    yesBtn.addEventListener('click', () => {
+        // Al hacer clic en "Sí", mostrar la última respuesta de aceptación
+        mainTitle.textContent = '¡Sabía que aceptarías! 🎉';
+        mainText.textContent = '¡Eres la mejor! ❤';
+        mainImage.src = 'https://i.ibb.co/V93X6Hj/gato5.gif';
+        noBtn.style.display = 'none';
+        yesBtn.style.backgroundColor = '#4caf50';
+        yesBtn.textContent = '¡Gracias!';
+        yesBtn.style.position = 'static';
+    });
+</script>
+
+</body>
+</html>
